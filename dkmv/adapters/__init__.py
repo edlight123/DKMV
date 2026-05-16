@@ -32,11 +32,13 @@ def infer_agent_from_model(model: str) -> str | None:
         return "codex"
     if re.match(r"^o\d", model):
         return "codex"
+    if model.startswith("deepseek-"):
+        return "codex"
     return None
 
 
 def _model_patterns(agent_name: str) -> str:
-    patterns = {"claude": "claude-*", "codex": "gpt-*, o<digit>*"}
+    patterns = {"claude": "claude-*", "codex": "gpt-*, o<digit>*, deepseek-*"}
     return patterns.get(agent_name, "unknown")
 
 
