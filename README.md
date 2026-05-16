@@ -350,11 +350,11 @@ DKMV supports two authentication methods:
 |--------|----------|-------|
 | **API Key** | Pay-per-token usage (Claude) | Set `ANTHROPIC_API_KEY` |
 | **OAuth** | Claude Code subscription (flat rate) | Log in with `claude` (credentials auto-detected from Keychain / `~/.claude/.credentials.json`) |
-| **Codex** | OpenAI Codex CLI | Set `CODEX_API_KEY` or `OPENAI_API_KEY` |
+| **Codex** | OpenAI Codex CLI | Set `CODEX_API_KEY` or `OPENAI_API_KEY` (optional: `OPENAI_BASE_URL` for custom OpenAI-compatible endpoints) |
 
 `dkmv init` walks you through choosing and configuring your auth method. You can also set `CLAUDE_CODE_OAUTH_TOKEN` explicitly. GitHub tokens are auto-discovered from `GITHUB_TOKEN`, `GH_TOKEN`, or `gh auth token`.
 
-When running with Codex, set `DKMV_AGENT=codex` or pass `--agent codex` on any run command. `OPENAI_API_KEY` is automatically used as a fallback for `CODEX_API_KEY`.
+When running with Codex, set `DKMV_AGENT=codex` or pass `--agent codex` on any run command. `OPENAI_API_KEY` is automatically used as a fallback for `CODEX_API_KEY`. If needed, set `OPENAI_BASE_URL` to pass a custom OpenAI-compatible base URL to the Codex CLI environment.
 
 </details>
 
@@ -375,6 +375,7 @@ CLI flags  ->  Environment variables  ->  .env file  ->  .dkmv/config.json  ->  
 | `CLAUDE_CODE_OAUTH_TOKEN` | — | OAuth token (alternative to API key) |
 | `GITHUB_TOKEN` | — | GitHub token for private repos and PRs |
 | `CODEX_API_KEY` | — | OpenAI API key for Codex agent (`OPENAI_API_KEY` also accepted) |
+| `OPENAI_BASE_URL` | — | Custom OpenAI-compatible base URL passed through for Codex agent |
 | `DKMV_AGENT` | `claude` | Default agent (`claude` or `codex`) |
 | `DKMV_MODEL` | `claude-sonnet-4-6` | Default model |
 | `DKMV_MAX_TURNS` | `100` | Max turns per task |

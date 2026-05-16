@@ -25,6 +25,7 @@ class TestDKMVConfig:
         monkeypatch.setenv("DKMV_TIMEOUT", "60")
         monkeypatch.setenv("DKMV_MEMORY", "16g")
         monkeypatch.setenv("DKMV_MAX_BUDGET_USD", "10.5")
+        monkeypatch.setenv("OPENAI_BASE_URL", "https://api.example.com/v1")
 
         config = DKMVConfig()
 
@@ -38,6 +39,7 @@ class TestDKMVConfig:
         assert config.timeout_minutes == 60
         assert config.memory_limit == "16g"
         assert config.max_budget_usd == 10.5
+        assert config.codex_base_url == "https://api.example.com/v1"
 
     def test_uses_defaults(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
@@ -50,6 +52,7 @@ class TestDKMVConfig:
         monkeypatch.delenv("DKMV_TIMEOUT", raising=False)
         monkeypatch.delenv("DKMV_MEMORY", raising=False)
         monkeypatch.delenv("DKMV_MAX_BUDGET_USD", raising=False)
+        monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
 
         config = DKMVConfig()
 
@@ -63,6 +66,7 @@ class TestDKMVConfig:
         assert config.timeout_minutes == 30
         assert config.memory_limit == "8g"
         assert config.max_budget_usd is None
+        assert config.codex_base_url == ""
 
     def test_github_token_defaults_to_empty(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.delenv("GITHUB_TOKEN", raising=False)

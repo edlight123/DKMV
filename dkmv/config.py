@@ -28,6 +28,7 @@ class DKMVConfig(BaseSettings):
 
     # Codex auth
     codex_api_key: str = Field(default="", validation_alias="CODEX_API_KEY")
+    codex_base_url: str = Field(default="", validation_alias="OPENAI_BASE_URL")
 
     # Agent selection
     default_agent: str = Field(default="claude", validation_alias="DKMV_AGENT")

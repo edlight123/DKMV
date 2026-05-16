@@ -325,8 +325,24 @@ def test_get_auth_config_with_key():
 
     config = MagicMock()
     config.codex_api_key = "sk-mykey"
+    config.codex_base_url = ""
     env_vars, docker_args, temp_file = CodexCLIAdapter().get_auth_config(config)
     assert env_vars == {"CODEX_API_KEY": "sk-mykey"}
+    assert docker_args == []
+    assert temp_file is None
+
+
+def test_get_auth_config_with_key_and_base_url():
+    from unittest.mock import MagicMock
+
+    config = MagicMock()
+    config.codex_api_key = "sk-mykey"
+    config.codex_base_url = "https://api.example.com/v1"
+    env_vars, docker_args, temp_file = CodexCLIAdapter().get_auth_config(config)
+    assert env_vars == {
+        "CODEX_API_KEY": "sk-mykey",
+        "OPENAI_BASE_URL": "https://api.example.com/v1",
+    }
     assert docker_args == []
     assert temp_file is None
 
@@ -336,6 +352,7 @@ def test_get_auth_config_empty_key():
 
     config = MagicMock()
     config.codex_api_key = ""
+    config.codex_base_url = ""
     env_vars, docker_args, temp_file = CodexCLIAdapter().get_auth_config(config)
     assert env_vars == {}
     assert docker_args == []
