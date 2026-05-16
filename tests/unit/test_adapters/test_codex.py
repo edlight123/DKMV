@@ -310,6 +310,12 @@ def test_validate_model_o_series():
     assert CodexCLIAdapter().validate_model("o4-mini") is True
 
 
+def test_validate_model_deepseek():
+    assert CodexCLIAdapter().validate_model("deepseek-chat") is True
+    assert CodexCLIAdapter().validate_model("deepseek-coder") is True
+    assert CodexCLIAdapter().validate_model("deepseek-r1") is True
+
+
 def test_validate_model_claude_rejected():
     assert CodexCLIAdapter().validate_model("claude-sonnet-4-6") is False
     assert CodexCLIAdapter().validate_model("claude-opus-4-6") is False

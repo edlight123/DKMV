@@ -219,4 +219,6 @@ class CodexCLIAdapter:
             return True
         if re.match(r"^o\d", model):
             return True
+        if model.startswith("deepseek-"):
+            return True
         return False
