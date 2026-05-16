@@ -194,6 +194,8 @@ class CodexCLIAdapter:
         key = config.codex_api_key
         if key:
             env_vars["CODEX_API_KEY"] = key
+        if config.codex_base_url:
+            env_vars["OPENAI_BASE_URL"] = config.codex_base_url
         return (env_vars, [], None)
 
     def get_env_overrides(self) -> dict[str, str]:
